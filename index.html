@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL FENNIR — AI-palvelut yrityksille</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--green:#00ff41;--dark:#111;--card:#161616;--gray:#888;--white:#f0f0f0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
+a{color:var(--green);text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+.logo{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--green)}
+.nav-links{display:flex;gap:1.5rem;font-size:.85rem}
+.nav-links a{color:var(--gray);transition:.3s}
+.nav-links a:hover{color:var(--green)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,255,65,.08) 0%,transparent 70%);transform:translate(-50%,-50%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.2)}}
+.hero h1{font-size:clamp(2rem,5vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;position:relative}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:1.2rem;color:var(--gray);max-width:600px;margin-bottom:2rem}
+.hero-stats{display:flex;gap:3rem;margin-top:2rem}
+.stat{text-align:center}
+.stat-num{font-family:'JetBrains Mono',monospace;font-size:2.5rem;font-weight:900;color:var(--green)}
+.stat-label{font-size:.8rem;color:var(--gray);margin-top:.3rem}
+
+/* SECTIONS */
+section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-title{font-size:2rem;font-weight:900;margin-bottom:.5rem}
+.section-title span{color:var(--green)}
+.section-sub{color:var(--gray);margin-bottom:3rem;font-size:1rem}
+
+/* SERVICE GRID */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem}
+.service-card{background:var(--card);border:1px solid #222;border-radius:12px;padding:2rem;transition:.3s;position:relative;overflow:hidden}
+.service-card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 0 30px rgba(0,255,65,.1)}
+.service-icon{width:50px;height:50px;background:rgba(0,255,65,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.service-card h3{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+.service-card p{color:var(--gray);font-size:.9rem;line-height:1.6;margin-bottom:1rem}
+.service-price{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:1.1rem;font-weight:700;margin-bottom:1rem}
+.service-features{list-style:none;margin-bottom:1.5rem}
+.service-features li{padding:.3rem 0;font-size:.85rem;color:var(--gray)}
+.service-features li::before{content:'>';color:var(--green);margin-right:.5rem;font-family:'JetBrains Mono',monospace}
+.btn{display:inline-block;padding:.7rem 1.5rem;background:var(--green);color:#000;font-weight:700;border-radius:6px;font-size:.85rem;transition:.3s;border:none;cursor:pointer}
+.btn:hover{background:#00cc33;transform:scale(1.05)}
+.btn-outline{background:transparent;border:1px solid var(--green);color:var(--green)}
+.btn-outline:hover{background:var(--green);color:#000}
+
+/* DEMO BARS */
+.demo-bar{height:6px;background:#222;border-radius:3px;margin:.4rem 0;overflow:hidden}
+.demo-bar-fill{height:100%;background:var(--green);border-radius:3px;width:0;animation:fillBar 2s ease forwards}
+@keyframes fillBar{to{width:var(--w)}}
+.demo-chart{display:flex;align-items:flex-end;gap:4px;height:80px;margin:1rem 0}
+.demo-chart-bar{background:var(--green);border-radius:2px 2px 0 0;width:12px;animation:growUp 1.5s ease forwards;opacity:.7}
+@keyframes growUp{from{height:0}to{height:var(--h)}}
+
+/* CHAT DEMO */
+.chat-demo{background:#0d0d0d;border:1px solid #333;border-radius:10px;overflow:hidden;max-width:300px;margin:1rem auto 0}
+.chat-header{background:#1a1a1a;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.chat-online{width:8px;height:8px;background:var(--green);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.chat-msgs{padding:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.chat-msg{padding:.5rem .8rem;border-radius:10px;font-size:.75rem;max-width:80%;animation:fadeIn .5s ease forwards;opacity:0}
+.chat-bot{background:#1e1e1e;color:var(--white);align-self:flex-start}
+.chat-user{background:var(--green);color:#000;align-self:flex-end}
+@keyframes fadeIn{to{opacity:1}}
+.chat-msg:nth-child(1){animation-delay:.5s}
+.chat-msg:nth-child(2){animation-delay:1.5s}
+.chat-msg:nth-child(3){animation-delay:2.5s}
+
+/* WORKFLOW */
+.workflow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.workflow-step{background:#1a1a1a;border:1px solid #333;padding:.5rem 1rem;border-radius:6px;font-size:.75rem;font-family:'JetBrains Mono',monospace;animation:fadeIn 1s ease forwards;opacity:0}
+.workflow-step:nth-child(1){animation-delay:.3s}
+.workflow-step:nth-child(2){animation-delay:.6s}
+.workflow-step:nth-child(3){animation-delay:.9s}
+.workflow-step:nth-child(4){animation-delay:1.2s}
+.workflow-step:nth-child(5){animation-delay:1.5s}
+.workflow-arrow{color:var(--green);font-family:'JetBrains Mono',monospace}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:1rem 0}
+.kpi{background:#1a1a1a;padding:.6rem;border-radius:6px;text-align:center}
+.kpi-val{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:1.1rem;font-weight:700}
+.kpi-label{font-size:.65rem;color:var(--gray)}
+
+/* PROCESS */
+.process{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-top:2rem}
+.process-step{text-align:center;padding:2rem}
+.process-num{font-family:'JetBrains Mono',monospace;font-size:3rem;font-weight:900;color:var(--green);opacity:.3}
+.process-step h3{margin:.5rem 0;font-size:1.1rem}
+.process-step p{color:var(--gray);font-size:.85rem}
+
+/* CTA */
+.cta{text-align:center;padding:5rem 2rem;background:linear-gradient(180deg,transparent,rgba(0,255,65,.03),transparent)}
+.cta h2{font-size:2.5rem;font-weight:900;margin-bottom:1rem}
+.cta h2 span{color:var(--green)}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+
+/* FLOATING CTA */
+.float-cta{position:fixed;bottom:2rem;right:2rem;z-index:99;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-cta a{display:flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;background:var(--green);color:#000;font-weight:700;border-radius:50px;font-size:.9rem;box-shadow:0 0 20px rgba(0,255,65,.3)}
+
+/* FOOTER */
+footer{border-top:1px solid #222;padding:2rem;text-align:center;color:var(--gray);font-size:.8rem}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+.hero-stats{flex-direction:column;gap:1.5rem}
+.services-grid{grid-template-columns:1fr}
+.nav-links{display:none}
+.workflow{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">&gt; EL_FENNIR</div>
+<div class="nav-links">
+<a href="#palvelut">Palvelut</a>
+<a href="#prosessi">Prosessi</a>
+<a href="https://yassinfennir.github.io/portfolio/" target="_blank">Portfolio</a>
+<a href="#yhteystiedot">Yhteystiedot</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Kaikki mitä <span>AI</span> voi tehdä<br>yrityksellesi</h1>
+<p>Verkkosivut, chatbotit, automaatiot, data-analyysit, SaaS-ratkaisut — kaikki yhdestä paikasta.</p>
+<a href="#palvelut" class="btn">Katso palvelut &darr;</a>
+<div class="hero-stats">
+<div class="stat"><div class="stat-num" data-count="412">0</div><div class="stat-label">Verkkosivua toimitettu</div></div>
+<div class="stat"><div class="stat-num" data-count="48">0</div><div class="stat-label">Tuntia keskimääräinen toimitusaika</div></div>
+<div class="stat"><div class="stat-num" data-count="10">0</div><div class="stat-label">AI-palvelua</div></div>
+</div>
+</div>
+
+<section id="palvelut">
+<h2 class="section-title"><span>&gt;</span> Palvelut</h2>
+<p class="section-sub">Kaikki palvelut toteutetaan tekoälyllä — nopeammin, halvemmin ja paremmin.</p>
+
+<div class="services-grid">
+
+<!-- 1. WEBSITES -->
+<div class="service-card reveal">
+<div class="service-icon">🌐</div>
+<h3>Verkkosivut</h3>
+<p>Ammattimaiset verkkosivut yrityksellesi 48 tunnissa. Mobiilioptimoitu, nopea, SEO-ystävällinen.</p>
+<div class="service-price">alkaen 299 €</div>
+<ul class="service-features">
+<li>Responsiivinen design</li>
+<li>Google-optimoitu (SEO)</li>
+<li>Valokuvat ja galleria</li>
+<li>Yhteystietolomake</li>
+<li>1 vuoden ylläpito</li>
+</ul>
+<div class="demo-bar"><div class="demo-bar-fill" style="--w:95%"></div></div>
+<small style="color:var(--gray);font-size:.7rem">412 sivua toimitettu</small>
+<br><br>
+<a href="https://yassinfennir.github.io/portfolio/" class="btn" target="_blank">Katso esimerkkejä</a>
+</div>
+
+<!-- 2. CHATBOTS -->
+<div class="service-card reveal">
+<div class="service-icon">🤖</div>
+<h3>AI Chatbotit</h3>
+<p>Tekoälyavustaja verkkosivullesi. Vastaa asiakkaille 24/7, ottaa varauksia, myy tuotteitasi.</p>
+<div class="service-price">alkaen 500 €</div>
+<ul class="service-features">
+<li>24/7 asiakaspalvelu</li>
+<li>Varausjärjestelmä</li>
+<li>Monikielinen tuki</li>
+<li>WhatsApp-integraatio</li>
+<li>Oppii yrityksestäsi</li>
+</ul>
+<div class="chat-demo">
+<div class="chat-header"><div class="chat-online"></div>AI Asiakaspalvelu — Online</div>
+<div class="chat-msgs">
+<div class="chat-msg chat-bot">Hei! Miten voin auttaa? 😊</div>
+<div class="chat-msg chat-user">Onko vapaita aikoja?</div>
+<div class="chat-msg chat-bot">Kyllä! Huomenna klo 14 ja 16 on vapaana. Varaanko?</div>
+</div>
+</div>
+<br>
+<a href="mailto:yassin@elfennir.com?subject=Chatbot" class="btn">Tilaa chatbot</a>
+</div>
+
+<!-- 3. AUTOMATIONS -->
+<div class="service-card reveal">
+<div class="service-icon">⚡</div>
+<h3>Automaatiot</h3>
+<p>Automatisoi toistuvat tehtävät. Sähköpostit, laskut, varaukset, some — kaikki toimii itsestään.</p>
+<div class="service-price">300 € + 80 €/kk</div>
+<ul class="service-features">
+<li>Sähköpostiautomaatio</li>
+<li>Laskujen käsittely</li>
+<li>CRM-integraatio</li>
+<li>Varausvahvistukset</li>
+<li>Raportointi</li>
+</ul>
+<div class="workflow">
+<div class="workflow-step">Tilaus</div>
+<span class="workflow-arrow">→</span>
+<div class="workflow-step">Vahvistus</div>
+<span class="workflow-arrow">→</span>
+<div class="workflow-step">Lasku</div>
+<span class="workflow-arrow">→</span>
+<div class="workflow-step">Seuranta</div>
+<span class="workflow-arrow">→</span>
+<div class="workflow-step" style="border-color:var(--green)">✓ Valmis</div>
+</div>
+<br>
+<a href="mailto:yassin@elfennir.com?subject=Automaatio" class="btn">Tilaa automaatio</a>
+</div>
+
+<!-- 4. DATA ANALYSIS -->
+<div class="service-card reveal">
+<div class="service-icon">📊</div>
+<h3>Data-analyysi</h3>
+<p>Muuta datasi oivalluksiksi. Automaattiset raportit, kaaviot ja ennusteet tekoälyllä.</p>
+<div class="service-price">alkaen 400 €</div>
+<ul class="service-features">
+<li>Myyntiraportit</li>
+<li>Asiakasanalyysi</li>
+<li>Trendianalyysit</li>
+<li>KPI-dashboardit</li>
+<li>Automaattiset PDF-raportit</li>
+</ul>
+<div class="demo-chart">
+<div class="demo-chart-bar" style="--h:30px;animation-delay:.1s"></div>
+<div class="demo-chart-bar" style="--h:45px;animation-delay:.2s"></div>
+<div class="demo-chart-bar" style="--h:35px;animation-delay:.3s"></div>
+<div class="demo-chart-bar" style="--h:55px;animation-delay:.4s"></div>
+<div class="demo-chart-bar" style="--h:40px;animation-delay:.5s"></div>
+<div class="demo-chart-bar" style="--h:65px;animation-delay:.6s"></div>
+<div class="demo-chart-bar" style="--h:50px;animation-delay:.7s"></div>
+<div class="demo-chart-bar" style="--h:70px;animation-delay:.8s"></div>
+<div class="demo-chart-bar" style="--h:60px;animation-delay:.9s"></div>
+<div class="demo-chart-bar" style="--h:80px;animation-delay:1s"></div>
+</div>
+<a href="mailto:yassin@elfennir.com?subject=Data-analyysi" class="btn">Tilaa analyysi</a>
+</div>
+
+<!-- 5. DOCUMENT PROCESSING -->
+<div class="service-card reveal">
+<div class="service-icon">📄</div>
+<h3>Dokumenttien käsittely</h3>
+<p>PDF, Excel, Word, PowerPoint — AI käsittelee, yhdistää, analysoi ja luo asiakirjoja automaattisesti.</p>
+<div class="service-price">alkaen 300 €</div>
+<ul class="service-features">
+<li>PDF-datan poiminta</li>
+<li>Excel-automaatio</li>
+<li>Sopimusten analyysi</li>
+<li>Laskujen käsittely</li>
+<li>Raporttien generointi</li>
+</ul>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gray);background:#1a1a1a;padding:.8rem;border-radius:6px;margin:1rem 0">
+<div style="color:var(--green)">&gt; Käsitellään 1000 laskua...</div>
+<div>Poimittu: yritys, summa, päivä</div>
+<div>Tulostettu: analyysi.xlsx</div>
+<div style="color:var(--green)">&gt; Valmis 2.3 sekunnissa ✓</div>
+</div>
+<a href="mailto:yassin@elfennir.com?subject=Dokumentit" class="btn">Tilaa käsittely</a>
+</div>
+
+<!-- 6. WEB SCRAPING -->
+<div class="service-card reveal">
+<div class="service-icon">🔍</div>
+<h3>Web Scraping & Tutkimus</h3>
+<p>Kerää dataa internetistä automaattisesti. Kilpailijoiden hinnat, yhteystiedot, markkinatutkimus.</p>
+<div class="service-price">alkaen 500 €</div>
+<ul class="service-features">
+<li>Kilpailijahintojen seuranta</li>
+<li>Liidien kerääminen</li>
+<li>Markkinatutkimus</li>
+<li>Arvostelujen analyysi</li>
+<li>Automaattinen päivitys</li>
+</ul>
+<div class="kpi-grid">
+<div class="kpi"><div class="kpi-val">2,847</div><div class="kpi-label">Liidiä kerätty</div></div>
+<div class="kpi"><div class="kpi-val">156</div><div class="kpi-label">Yritystä analysoitu</div></div>
+<div class="kpi"><div class="kpi-val">99%</div><div class="kpi-label">Tarkkuus</div></div>
+<div class="kpi"><div class="kpi-val">24/7</div><div class="kpi-label">Automaattinen</div></div>
+</div>
+<a href="mailto:yassin@elfennir.com?subject=Scraping" class="btn">Tilaa scraping</a>
+</div>
+
+<!-- 7. SOCIAL MEDIA -->
+<div class="service-card reveal">
+<div class="service-icon">📱</div>
+<h3>Some-automaatio</h3>
+<p>AI luo sisältöä, aikatauluttaa postaukset ja analysoi tulokset. Instagram, Twitter/X, LinkedIn, TikTok.</p>
+<div class="service-price">alkaen 500 €</div>
+<ul class="service-features">
+<li>Sisällön generointi AI:lla</li>
+<li>Automaattinen ajastus</li>
+<li>Hashtagien optimointi</li>
+<li>Tulosten analyysi</li>
+<li>Kuukausiraportti</li>
+</ul>
+<div style="display:flex;gap:.3rem;margin:1rem 0">
+<div style="flex:1;background:#1a1a1a;padding:.5rem;border-radius:4px;text-align:center;font-size:.65rem">
+<div style="color:var(--green);font-weight:700">Ma</div>
+<div style="width:6px;height:6px;background:var(--green);border-radius:50%;margin:.3rem auto"></div>
+</div>
+<div style="flex:1;background:#1a1a1a;padding:.5rem;border-radius:4px;text-align:center;font-size:.65rem">
+<div style="color:var(--green);font-weight:700">Ti</div>
+<div style="width:6px;height:6px;background:var(--green);border-radius:50%;margin:.3rem auto"></div>
+</div>
+<div style="flex:1;background:#1a1a1a;padding:.5rem;border-radius:4px;text-align:center;font-size:.65rem">
+<div style="color:var(--green);font-weight:700">Ke</div>
+<div style="width:6px;height:6px;background:var(--green);border-radius:50%;margin:.3rem auto"></div>
+</div>
+<div style="flex:1;background:#1a1a1a;padding:.5rem;border-radius:4px;text-align:center;font-size:.65rem">
+<div style="color:var(--gray)">To</div>
+</div>
+<div style="flex:1;background:#1a1a1a;padding:.5rem;border-radius:4px;text-align:center;font-size:.65rem">
+<div style="color:var(--gray)">Pe</div>
+</div>
+</div>
+<a href="mailto:yassin@elfennir.com?subject=Some-automaatio" class="btn">Tilaa some-palvelu</a>
+</div>
+
+<!-- 8. AI AGENTS -->
+<div class="service-card reveal">
+<div class="service-icon">🧠</div>
+<h3>AI Agentit</h3>
+<p>Autonomiset tekoälyagentit, jotka tekevät päätöksiä puolestasi. Asiakaspalvelu, myynti, hallinto.</p>
+<div class="service-price">alkaen 1 500 €</div>
+<ul class="service-features">
+<li>Asiakaspalveluagentti</li>
+<li>Myyntiagentti</li>
+<li>Varastohallinta-agentti</li>
+<li>Arvostelujen analysoija</li>
+<li>Päätöksentekoagentti</li>
+</ul>
+<div class="workflow">
+<div class="workflow-step">Sähköposti</div>
+<span class="workflow-arrow">→</span>
+<div class="workflow-step" style="border-color:var(--green)">🧠 AI</div>
+<span class="workflow-arrow">→</span>
+<div class="workflow-step">Vastaus</div>
+</div>
+<br>
+<a href="mailto:yassin@elfennir.com?subject=AI-agentti" class="btn">Tilaa agentti</a>
+</div>
+
+<!-- 9. SAAS -->
+<div class="service-card reveal">
+<div class="service-icon">🚀</div>
+<h3>SaaS & Dashboardit</h3>
+<p>Räätälöity ohjelmisto yrityksellesi. Varausjärjestelmä, CRM, hallintapaneeli — juuri sinulle rakennettu.</p>
+<div class="service-price">alkaen 5 000 €</div>
+<ul class="service-features">
+<li>Varausjärjestelmä (BookEasy)</li>
+<li>Asiakashallinta (CRM)</li>
+<li>Analytiikka-dashboard</li>
+<li>Laskutusjärjestelmä</li>
+<li>API-integraatiot</li>
+</ul>
+<div class="kpi-grid">
+<div class="kpi"><div class="kpi-val">€12.4k</div><div class="kpi-label">Liikevaihto</div></div>
+<div class="kpi"><div class="kpi-val">847</div><div class="kpi-label">Asiakasta</div></div>
+<div class="kpi"><div class="kpi-val">94%</div><div class="kpi-label">Tyytyväisyys</div></div>
+<div class="kpi"><div class="kpi-val">+23%</div><div class="kpi-label">Kasvu</div></div>
+</div>
+<a href="mailto:yassin@elfennir.com?subject=SaaS" class="btn">Tilaa SaaS</a>
+</div>
+
+<!-- 10. CONSULTING -->
+<div class="service-card reveal">
+<div class="service-icon">💼</div>
+<h3>AI-konsultointi</h3>
+<p>Kartoitamme yrityksesi prosessit ja löydämme kohteet, joissa AI säästää aikaa ja rahaa.</p>
+<div class="service-price">150 €/tunti</div>
+<ul class="service-features">
+<li>AI-auditointi (1h)</li>
+<li>Automaatiosuunnitelma</li>
+<li>Implementointistrategia</li>
+<li>Tiimin koulutus</li>
+<li>Jatkuva tuki</li>
+</ul>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gray);background:#1a1a1a;padding:.8rem;border-radius:6px;margin:1rem 0">
+<div>1. <span style="color:var(--green)">Auditointi</span> — tunnistetaan kohteet</div>
+<div>2. <span style="color:var(--green)">Suunnitelma</span> — räätälöity ratkaisu</div>
+<div>3. <span style="color:var(--green)">Toteutus</span> — rakennetaan yhdessä</div>
+<div>4. <span style="color:var(--green)">Seuranta</span> — varmistetaan tulokset</div>
+</div>
+<a href="mailto:yassin@elfennir.com?subject=Konsultointi" class="btn">Varaa aika</a>
+</div>
+
+</div>
+</section>
+
+<!-- PROCESS -->
+<div class="process" id="prosessi">
+<h2 class="section-title"><span>&gt;</span> Miten se toimii</h2>
+<p class="section-sub">Kolme askelta, ja kaikki on valmista.</p>
+<div class="process-steps">
+<div class="process-step reveal">
+<div class="process-num">01</div>
+<h3>Kerro tarpeesi</h3>
+<p>Soita tai lähetä sähköpostia. Kartoitamme tarpeesi 15 minuutissa.</p>
+</div>
+<div class="process-step reveal">
+<div class="process-num">02</div>
+<h3>AI rakentaa</h3>
+<p>Tekoäly luo ratkaisun 24-48 tunnissa. Näet esikatselun ennen julkaisua.</p>
+</div>
+<div class="process-step reveal">
+<div class="process-num">03</div>
+<h3>Julkaisu & tuki</h3>
+<p>Ratkaisusi julkaistaan ja saat 1 vuoden ylläpidon ja tuen.</p>
+</div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta" id="yhteystiedot">
+<h2>Valmis <span>kasvattamaan</span> yritystäsi?</h2>
+<p style="color:var(--gray);max-width:500px;margin:0 auto">Ota yhteyttä ja kerro mitä tarvitset. Ensimmäinen konsultaatio on ilmainen.</p>
+<div class="cta-buttons">
+<a href="tel:+358466109064" class="btn">Soita: +358 46 610 9064</a>
+<a href="mailto:yassin@elfennir.com" class="btn btn-outline">yassin@elfennir.com</a>
+</div>
+</div>
+
+<!-- FLOATING CTA -->
+<div class="float-cta">
+<a href="tel:+358466109064">📞 Ota yhteyttä</a>
+</div>
+
+<footer>
+<p style="margin-bottom:.5rem"><strong style="color:var(--green)">EL FENNIR</strong> — AI-palvelut yrityksille</p>
+<p>Espoo, Finland | +358 46 610 9064 | yassin@elfennir.com</p>
+<p style="margin-top:.5rem">Powered by Claude Code + AI</p>
+</footer>
+
+<script>
+// Counter animation
+document.querySelectorAll('.stat-num').forEach(el=>{
+const target=+el.dataset.count;let current=0;
+const step=Math.ceil(target/60);
+const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=current},30)
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
